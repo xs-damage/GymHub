@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>GymHub Classes</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<h1>
+🏋 Find Classes
+</h1>
+
+
+<form method="GET">
+
+
+<label>
+Date
+</label>
+
+<input 
+type="date"
+name="date">
+
+
+<label>
+Class Name
+</label>
+
+
+<input
+type="text"
+name="name"
+placeholder="HYROX, Strength...">
+
+
+<button>
+Search
+</button>
+
+
+</form>
+
+
+
+<h2>
+Available Classes
+</h2>
+
+
+{% for class in classes %}
+
+
+<div class="card">
+
+
+<h2>
+{{ class.name }}
+</h2>
+
+
+<p>
+Instructor:
+{{ class.instructor }}
+</p>
+
+
+<p>
+{{ class.start }}
+</p>
+
+
+{% if class.reservable %}
+
+<button>
+Book
+</button>
+
+{% else %}
+
+<p>
+Not currently available
+</p>
+
+{% endif %}
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>GymHub</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="header">
+
+<h1>🏋 GymHub</h1>
+
+<p class="subtitle">
+Your personal training dashboard
+</p>
+
+</div>
+
+<nav>
+    <a href="/">Dashboard</a>
+    |
+    <a href="/classes">Find Classes</a>
+    <a href="/sync" class="sync-button">
+      🔄 Sync with Gym
+</a>
+</nav>
+
+<div class="stats">
+
+
+<div class="card">
+
+<p>Total Visits</p>
+
+<h2>{{ stats.visits }}</h2>
+
+</div>
+
+
+
+<div class="card">
+
+<p>Total Hours</p>
+
+<h2>{{ stats.hours }}</h2>
+
+</div>
+
+
+
+<div class="card">
+
+<p>Average Session</p>
+
+<h2>{{ stats.average }}m</h2>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="section">
+
+
+<h2>Recent Workouts</h2>
+
+
+<table>
+
+
+<tr>
+
+<th>Date</th>
+
+<th>Gym</th>
+
+<th>Duration</th>
+
+</tr>
+
+
+
+{% for visit in checkins %}
+
+
+<tr>
+
+<td>{{ visit[0] }}</td>
+
+<td>{{ visit[1] }}</td>
+
+<td>{{ (visit[2] / 60000)|round }} mins</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>
